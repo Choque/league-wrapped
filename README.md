@@ -11,7 +11,7 @@ A season review for one Sleeper league, one set of story cards per team.
 1. Push these files to a repository, branch `main`.
 2. Repository Settings > Pages > Source: **GitHub Actions**.
 3. The workflow runs on every push, every Wednesday, and on demand under Actions > Saisonrueckblick > Run workflow.
-4. Open `https://<you>.github.io/<repo>/?user=Choque88`.
+4. Open `https://<you>.github.io/<repo>/?user=<SLEEPER_USERNAME>`.
 
 ## Local run
 
