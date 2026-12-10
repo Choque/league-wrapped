@@ -28,7 +28,7 @@ body{display:grid;place-items:center;font-family:'Archivo',system-ui,sans-serif;
 .bars{position:absolute;z-index:5;top:calc(env(safe-area-inset-top,0px) + 3cqw);left:4cqw;right:4cqw;display:flex;gap:1cqw;pointer-events:none}
 .bars i{flex:1;height:.8cqw;background:currentColor;opacity:.25}
 .bars i.done{opacity:1}
-.nav{position:absolute;z-index:6;top:calc(env(safe-area-inset-top,0px) + 6cqw);left:4cqw;font:700 3.1cqw 'Space Mono',monospace;color:inherit;background:none;border:.5cqw solid currentColor;padding:1cqw 2cqw;opacity:0;pointer-events:none}
+.nav{position:absolute;z-index:6;top:calc(env(safe-area-inset-top,0px) + 6cqw);left:4cqw;font:700 max(12px,3.1cqw) 'Space Mono',monospace;color:inherit;background:none;border:.5cqw solid currentColor;padding:1cqw 2cqw;opacity:0;pointer-events:none}
 .nav.next{left:auto;right:4cqw}
 .nav:focus-visible{opacity:1}
 
@@ -40,8 +40,8 @@ body{display:grid;place-items:center;font-family:'Archivo',system-ui,sans-serif;
 .grow{flex:1}
 
 /* type */
-.k{font:700 3.1cqw/1.35 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
-.m{font:400 3.5cqw/1.45 'Space Mono',monospace}
+.k{font:700 max(12px,3.1cqw)/1.35 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+.m{font:400 max(12px,3.5cqw)/1.45 'Space Mono',monospace}
 .h{font-weight:900;font-size:14.5cqw;line-height:.88;letter-spacing:-.02em;text-transform:uppercase;font-stretch:125%;margin:2.5cqw 0 5cqw;white-space:nowrap}
 .h em,.big em,.acc{font-style:normal;color:var(--acc)}
 .big{font-weight:900;font-size:27cqw;line-height:.86;letter-spacing:-.03em;font-stretch:110%;font-variant-numeric:tabular-nums}
@@ -53,11 +53,11 @@ body{display:grid;place-items:center;font-family:'Archivo',system-ui,sans-serif;
 .rows{margin-top:4cqw}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw;border-top:.4cqw solid currentColor;padding:2.1cqw 0}
 .row b{font-weight:800;font-size:4.6cqw;text-align:right;font-variant-numeric:tabular-nums}
-.row small{font:400 3cqw 'Space Mono',monospace;display:block;color:var(--mute)}
+.row small{font:400 max(12px,3cqw) 'Space Mono',monospace;display:block;color:var(--mute)}
 
 /* the four looks of the league */
-.poster{background:#EFEDE6;color:#111;--acc:#FF4500;--mute:#6b6860}
-.orange{background:#FF4500;color:#111;--acc:#EFEDE6;--mute:#3b1200}
+.poster{background:#EFEDE6;color:#111;--acc:#E63E00;--mute:#6b6860}
+.orange{background:#E63E00;color:#111;--acc:#EFEDE6;--mute:#111}
 .feld{background:repeating-linear-gradient(180deg,#0F5B38 0 20cqw,#0C5032 20cqw 40cqw);color:#F5F3EC;--acc:#FFD60A;--mute:#a9cdb8}
 .feld::before,.feld::after{content:"";position:absolute;top:0;bottom:0;left:1.4cqw;width:2.4cqw;background:repeating-linear-gradient(180deg,transparent 0 4.5cqw,rgba(245,243,236,.5) 4.5cqw 5cqw)}
 .feld::after{left:auto;right:1.4cqw}
@@ -69,7 +69,7 @@ body{display:grid;place-items:center;font-family:'Archivo',system-ui,sans-serif;
 .pan .big{font-size:21cqw;color:var(--acc)}
 .pan .rows{margin-top:2.5cqw}.pan .row{border-top-width:.3cqw;padding:1.7cqw 0}.pan .row b{font-size:4.1cqw}
 .chips{display:flex;flex-wrap:wrap;gap:1.6cqw;margin-top:3cqw}
-.chips span{font:700 3cqw 'Space Mono',monospace;border:.4cqw solid currentColor;border-radius:9cqw;padding:.8cqw 2.4cqw}
+.chips span{font:700 max(12px,3cqw) 'Space Mono',monospace;border:.4cqw solid currentColor;border-radius:9cqw;padding:.8cqw 2.4cqw}
 .papier{background:#E4E1D8;color:#1E1D1A;--acc:#A32218;--mute:#6e6b62;padding-left:5cqw;padding-right:5cqw}
 .sheet{position:relative;flex:1;display:flex;flex-direction:column;background:#F7F5EF;border:.3cqw solid #cfcbc0;box-shadow:0 1cqw 3cqw rgba(0,0,0,.12);padding:6cqw 5.5cqw 5cqw}
 .sheet h2{font-weight:900;font-size:10.5cqw;line-height:.92;font-stretch:62%;text-transform:uppercase;margin:3cqw 0 1.5cqw}
@@ -82,11 +82,11 @@ body{display:grid;place-items:center;font-family:'Archivo',system-ui,sans-serif;
 .game{border-top:.5cqw solid currentColor;padding:2.6cqw 0 2.2cqw}
 .game b{display:block;font-weight:900;font-size:8.2cqw;line-height:1;font-stretch:110%;font-variant-numeric:tabular-nums;margin:1cqw 0 .6cqw}
 .list{list-style:none;padding:0;margin-top:2cqw}
-.list a{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;border-top:.4cqw solid currentColor;padding:2.2cqw 0;color:inherit;text-decoration:none}
+.list a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 2cqw;border-top:.4cqw solid currentColor;padding:2.2cqw 0;color:inherit;text-decoration:none}
 .list a b{font-weight:900;font-size:5.4cqw;line-height:1;font-stretch:62%;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.list a span{font:400 2.7cqw 'Space Mono',monospace;color:var(--mute);white-space:nowrap}
+.list a span{font:400 max(12px,2.7cqw) 'Space Mono',monospace;color:var(--mute);white-space:nowrap;margin-left:auto}
 .btns{display:flex;gap:2.5cqw;margin-top:4cqw}
-.btn{flex:1;font:700 3.2cqw 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;text-align:center;text-decoration:none;color:#F7F5EF;background:#1E1D1A;border:0;border-radius:1.5cqw;padding:3.4cqw 2cqw;cursor:pointer}
+.btn{flex:1;font:700 max(12px,3.2cqw) 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;text-align:center;text-decoration:none;color:#F7F5EF;background:#1E1D1A;border:0;border-radius:1.5cqw;padding:3.4cqw 2cqw;cursor:pointer}
 .btn.o{background:none;color:#1E1D1A;box-shadow:inset 0 0 0 .5cqw #1E1D1A}
 .card a:focus-visible,.card button:focus-visible{outline:.8cqw solid var(--acc);outline-offset:.6cqw}
 .typ{font-size:17cqw;font-stretch:100%;margin:2cqw 0 0;white-space:normal;hyphens:manual}
@@ -249,14 +249,14 @@ function cards(u, d) {
     const end = !f ? 'Saison läuft' : f.place ? (f.place === 1 ? 'Meister' : f.place === 2 ? 'Vizemeister' : f.place === n ? 'Klokönig' : 'Platz ' + f.place) : f.running === 'playoffs' ? 'Playoffs laufen' : 'Toilet Bowl läuft';
     out.push(card('papier', [`<div class="sheet">
       <p class="org">International Fantasy Football Association</p>
-      <p class="k mute" style="margin-top:1.8cqw;font-size:2.6cqw">Geschäftsstelle Zeugniswesen</p>
+      <p class="k mute" style="margin-top:1.8cqw;font-size:max(12px,2.6cqw)">Geschäftsstelle Zeugniswesen</p>
       <h2>Saison&shy;zeugnis ${esc(d.season)}</h2>
       <p class="m">für ${esc(u.team)}</p>
       <div class="rows" style="margin-top:5cqw">${subj.map(x => row(x[0], `${x[1]} · ${NOTE[x[1]]}`)).join('')}${row('Kopfnote Glück', u.luck.rank <= 2 ? 'unverschämt' : u.luck.rank >= n - 1 ? 'bedauernswert' : 'unauffällig')}${row('Abschluss', end)}</div>
       <div class="signrow"><p class="sig">d. Algorithmus</p><div class="stamp">${avg <= 2.5 ? 'Versetzt' : avg <= 4 ? 'Versetzung<br>gefährdet' : 'Nicht<br>versetzt'}</div></div>
       <div class="grow"></div>
       <div class="btns"><button class="btn" id="share" type="button">Link teilen</button><a class="btn o" href="${esc(here)}">Anderes Team</a></div>
-      <p class="m mute" style="font-size:2.6cqw;margin-top:3cqw">Reguläre Saison, ${d.weeks} Spieltage · Stand ${esc(d.built)} · Einsprüche zwecklos</p>
+      <p class="m mute" style="font-size:max(12px,2.6cqw);margin-top:3cqw">Reguläre Saison, ${d.weeks} Spieltage · Stand ${esc(d.built.split("-").reverse().join("."))} · Einsprüche zwecklos</p>
     </div>`]));
   }
   return out;
@@ -284,7 +284,8 @@ function show(list) {
   // tap the left third to go back, anywhere else to go on. Links and buttons keep their own click.
   stage.onclick = e => { if (cs.length < 2) return; const nav = e.target.closest('.nav'); if (nav) return go(at + (nav.classList.contains('next') ? 1 : -1));
     if (e.target.closest('a,button')) return; const b = stage.getBoundingClientRect(); go(at + (e.clientX - b.left < b.width * .3 ? -1 : 1)); };
-  document.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === ' ') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1); };
+  document.onkeydown = e => { if (e.key === ' ' && e.target.closest?.('a,button')) return;   // Space on a control is its own click
+    if (e.key === 'ArrowRight' || e.key === ' ') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1); };
   stage.querySelector('#share')?.addEventListener('click', async e => { const b = e.currentTarget;
     try { if (navigator.share) await navigator.share({ title: document.title, url: location.href }); else { await navigator.clipboard.writeText(location.href); b.textContent = 'Link kopiert'; } } catch { /* share sheet closed */ } });
   addEventListener('resize', () => fit(cs[at]));
