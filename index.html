@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IFFA Rückblick</title>
+<meta property="og:title" content="IFFA Rückblick">
+<meta property="og:description" content="Deine Saison. Nachgerechnet.">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Sizes are in cqw: 1cqw is one percent of the card width, so a card looks the same on every phone. */
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#111;overscroll-behavior:none}
+body{display:grid;place-items:center;font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.stage{position:relative;height:min(100dvh,920px);width:min(100vw,calc(min(100dvh,920px)*.5625));container-type:size;overflow:hidden;background:#EFEDE6;color:#111;user-select:none}
+
+.bars{position:absolute;z-index:5;top:calc(env(safe-area-inset-top,0px) + 3cqw);left:4cqw;right:4cqw;display:flex;gap:1cqw;pointer-events:none}
+.bars i{flex:1;height:.8cqw;background:currentColor;opacity:.25}
+.bars i.done{opacity:1}
+.nav{position:absolute;z-index:6;top:calc(env(safe-area-inset-top,0px) + 6cqw);left:4cqw;font:700 3.1cqw 'Space Mono',monospace;color:inherit;background:none;border:.5cqw solid currentColor;padding:1cqw 2cqw;opacity:0;pointer-events:none}
+.nav.next{left:auto;right:4cqw}
+.nav:focus-visible{opacity:1}
+
+.card{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 13cqw) 7cqw 7cqw;visibility:hidden}
+.card.on{visibility:visible}
+.card.on>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(3cqw)}}
+@media (prefers-reduced-motion:reduce){.card.on>*{animation:none}}
+.grow{flex:1}
+
+/* type */
+.k{font:700 3.1cqw/1.35 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+.m{font:400 3.5cqw/1.45 'Space Mono',monospace}
+.h{font-weight:900;font-size:14.5cqw;line-height:.88;letter-spacing:-.02em;text-transform:uppercase;font-stretch:125%;margin:2.5cqw 0 5cqw;white-space:nowrap}
+.h em,.big em,.acc{font-style:normal;color:var(--acc)}
+.big{font-weight:900;font-size:27cqw;line-height:.86;letter-spacing:-.03em;font-stretch:110%;font-variant-numeric:tabular-nums}
+.name{font-weight:900;font-size:13cqw;line-height:.95;text-transform:uppercase;font-stretch:62%;overflow-wrap:normal}
+.name.s{font-size:9.5cqw}
+.v{font-weight:800;font-size:5cqw;line-height:1.18;margin-top:4cqw}
+.card>.v:last-child{margin-top:auto;padding-top:4cqw}
+.mute{color:var(--mute)}
+.rows{margin-top:4cqw}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw;border-top:.4cqw solid currentColor;padding:2.1cqw 0}
+.row b{font-weight:800;font-size:4.6cqw;text-align:right;font-variant-numeric:tabular-nums}
+.row small{font:400 3cqw 'Space Mono',monospace;display:block;color:var(--mute)}
+
+/* the four looks of the league */
+.poster{background:#EFEDE6;color:#111;--acc:#FF4500;--mute:#6b6860}
+.orange{background:#FF4500;color:#111;--acc:#EFEDE6;--mute:#3b1200}
+.feld{background:repeating-linear-gradient(180deg,#0F5B38 0 20cqw,#0C5032 20cqw 40cqw);color:#F5F3EC;--acc:#FFD60A;--mute:#a9cdb8}
+.feld::before,.feld::after{content:"";position:absolute;top:0;bottom:0;left:1.4cqw;width:2.4cqw;background:repeating-linear-gradient(180deg,transparent 0 4.5cqw,rgba(245,243,236,.5) 4.5cqw 5cqw)}
+.feld::after{left:auto;right:1.4cqw}
+.feld .h{font-stretch:62%;font-size:21cqw;letter-spacing:0}
+.kachel{background:linear-gradient(90deg,#C6CFD0 .5cqw,transparent .5cqw) 0 0/12.5cqw 12.5cqw,linear-gradient(#C6CFD0 .5cqw,transparent .5cqw) 0 0/12.5cqw 12.5cqw,#F2F5F5;color:#0B1A2B;--acc:#0A56C4;--mute:#56657a}
+.kachel .h{font-size:13cqw;margin-bottom:4cqw}
+.kachel .k.tag{align-self:flex-start;background:#F2F5F5;padding:0 1.5cqw 0 0}
+.pan{background:#fff;border:.6cqw solid #0B1A2B;border-radius:4.5cqw;padding:4cqw 4.5cqw;margin-bottom:3cqw}
+.pan .big{font-size:21cqw;color:var(--acc)}
+.pan .rows{margin-top:2.5cqw}.pan .row{border-top-width:.3cqw;padding:1.7cqw 0}.pan .row b{font-size:4.1cqw}
+.chips{display:flex;flex-wrap:wrap;gap:1.6cqw;margin-top:3cqw}
+.chips span{font:700 3cqw 'Space Mono',monospace;border:.4cqw solid currentColor;border-radius:9cqw;padding:.8cqw 2.4cqw}
+.papier{background:#E4E1D8;color:#1E1D1A;--acc:#A32218;--mute:#6e6b62;padding-left:5cqw;padding-right:5cqw}
+.sheet{position:relative;flex:1;display:flex;flex-direction:column;background:#F7F5EF;border:.3cqw solid #cfcbc0;box-shadow:0 1cqw 3cqw rgba(0,0,0,.12);padding:6cqw 5.5cqw 5cqw}
+.sheet h2{font-weight:900;font-size:10.5cqw;line-height:.92;font-stretch:62%;text-transform:uppercase;margin:3cqw 0 1.5cqw}
+.sheet .org{font-weight:800;font-size:4.2cqw;font-stretch:62%;text-transform:uppercase;letter-spacing:.04em;border-bottom:.5cqw solid currentColor;padding-bottom:1.8cqw}
+.sheet .row{border-top:.3cqw dotted #8b887e}
+.signrow{display:flex;justify-content:space-between;align-items:center;gap:3cqw;margin-top:3.5cqw}
+.stamp{transform:rotate(-7deg);border:1.1cqw double var(--acc);color:var(--acc);flex:none;margin-right:1.5cqw;font-weight:900;font-size:5cqw;line-height:1;font-stretch:75%;text-transform:uppercase;letter-spacing:.06em;padding:2cqw 3cqw 1.7cqw;border-radius:2cqw;opacity:.85;mix-blend-mode:multiply;text-align:center}
+.sig{font:italic 400 4cqw 'Space Mono',monospace;color:#1c4d7a;transform:rotate(-3deg);transform-origin:left;white-space:nowrap}
+
+.game{border-top:.5cqw solid currentColor;padding:2.6cqw 0 2.2cqw}
+.game b{display:block;font-weight:900;font-size:8.2cqw;line-height:1;font-stretch:110%;font-variant-numeric:tabular-nums;margin:1cqw 0 .6cqw}
+.list{list-style:none;padding:0;margin-top:2cqw}
+.list a{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;border-top:.4cqw solid currentColor;padding:2.2cqw 0;color:inherit;text-decoration:none}
+.list a b{font-weight:900;font-size:5.4cqw;line-height:1;font-stretch:62%;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list a span{font:400 2.7cqw 'Space Mono',monospace;color:var(--mute);white-space:nowrap}
+.btns{display:flex;gap:2.5cqw;margin-top:4cqw}
+.btn{flex:1;font:700 3.2cqw 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;text-align:center;text-decoration:none;color:#F7F5EF;background:#1E1D1A;border:0;border-radius:1.5cqw;padding:3.4cqw 2cqw;cursor:pointer}
+.btn.o{background:none;color:#1E1D1A;box-shadow:inset 0 0 0 .5cqw #1E1D1A}
+.card a:focus-visible,.card button:focus-visible{outline:.8cqw solid var(--acc);outline-offset:.6cqw}
+.typ{font-size:17cqw;font-stretch:100%;margin:2cqw 0 0;white-space:normal;hyphens:manual}
+.msg{padding:30cqw 8cqw}
+@container (min-aspect-ratio:52/100){
+  .card{padding-top:calc(env(safe-area-inset-top,0px) + 10.5cqw);padding-bottom:5.5cqw}
+  .h{margin-bottom:3.5cqw}.feld .h{font-size:19cqw}.kachel .h{margin-bottom:3cqw}
+  .rows{margin-top:3cqw}.row{padding:1.6cqw 0}.pan{padding:3.2cqw 4cqw;margin-bottom:2.4cqw}.pan .row{padding:1.3cqw 0}
+  .v{font-size:4.6cqw;margin-top:3cqw}.card>.v:last-child{padding-top:3cqw}
+  .sheet{padding:4.5cqw 5cqw 4cqw}.sheet h2{font-size:9cqw;margin:2.2cqw 0 1cqw}.stamp{font-size:4.2cqw;padding:1.5cqw 2.4cqw 1.2cqw}.signrow{margin-top:2.2cqw}.btn{padding:2.7cqw 2cqw}.btns{margin-top:3cqw}
+  .list a{padding:1.55cqw 0}.list a b{font-size:5cqw}
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage"><section class="card poster on msg"><p class="k">Akten werden gesichtet …</p></section></main>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const f2 = n => Number(n).toFixed(2);
+const sign = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + f2(Math.abs(n));
+const stage = document.getElementById('stage');
+const qs = new URLSearchParams(location.search);
+const here = location.pathname;
+
+const card = (look, parts) => `<section class="card ${look}">${parts.filter(Boolean).join('')}</section>`;
+const row = (label, value, note) => `<div class="row"><span class="m">${label}</span><b>${value}${note ? `<small>${note}</small>` : ''}</b></div>`;
+const who = p => `<div class="name fit s">${esc(p.name)}</div>`;
+
+const TYPES = {
+  wuehler: ['Der', 'Wühler', 'Kein Waiver Wire war vor dir sicher.', u => `${u.tx.moves} Züge in ${u.bench.weeks} Wochen`],
+  sturkopf: ['Der', 'Sturkopf', 'Dein Kader sah am Ende fast aus wie am Anfang. Aus Prinzip.', u => `${u.tx.moves} Züge in ${u.bench.weeks} Wochen`],
+  gluckspilz: ['Der', 'Glückspilz', 'Deine Gegner hatten ihre schwächste Woche immer dann, wenn es gegen dich ging.', u => `${sign(u.luck.diff)} Siege gegenüber dem, was verdient war`],
+  pechvogel: ['Der', 'Pechvogel', 'Gut gepunktet, trotzdem verloren. Immer wieder.', u => `${sign(u.luck.diff)} Siege gegenüber dem, was verdient war`],
+  bankdirektor: ['Der', 'Bank&shy;direktor', 'Deine besten Leute saßen draußen. Es gab sicher Gründe.', u => `${f2(u.bench.left)} Punkte auf der Bank gelassen`],
+  fuchs: ['Der', 'Auf&shy;stellungs&shy;fuchs', 'Wer bei dir spielte, hat es verdient. Fast immer.', u => `${u.bench.eff}% der möglichen Punkte geholt`],
+  fluesterer: ['Der', 'Draft&shy;flüsterer', 'Deine Saison war am Draftabend schon halb gewonnen.', u => `Draftnote ${u.grades.draft}`],
+  tourist: ['Der', 'Draft&shy;tourist', 'Du warst beim Draft dabei. Mehr lässt sich nicht belegen.', u => `Draftnote ${u.grades.draft}`],
+  dealer: ['Der', 'Dealer', 'Andere schauen auf den Waiver Wire. Du schaust in fremde Kader.', u => `${u.tx.trades} Trades`],
+  dampfwalze: ['Die', 'Dampf&shy;walze', 'Woche für Woche Punkte. Gegner egal.', u => `${f2(u.rec.pf)} Punkte, Platz ${u.rec.pfRank}`],
+  zielscheibe: ['Die', 'Ziel&shy;scheibe', 'Gegen kein Team wurde so gern gepunktet wie gegen deins.', u => `${f2(u.rec.pa)} Punkte kassiert`],
+};
+const NOTE = ['', 'sehr gut', 'gut', 'befriedigend', 'ausreichend', 'mangelhaft', 'ungenügend'];
+
+function cards(u, d) {
+  const n = d.teams, of = r => `Platz ${r} von ${n}`, st = w => `Spieltag ${w}`;
+  const out = [], D = u.draft, t = TYPES[u.type], g = u.games;
+
+  out.push(card('poster', [
+    `<p class="k">IFFA · Saison ${esc(d.season)} · Rückblick</p>`,
+    `<h1 class="h">Was war<br>das<br><em>denn.</em></h1>`,
+    `<div class="grow"></div>`,
+    `<p class="k mute">Team</p>`,
+    `<div class="name fit">${esc(u.team)}</div>`,
+    `<p class="m mute" style="margin-top:2cqw">@${esc(u.user)} · ${d.weeks} Spieltage · ${n} Teams · alles nachgerechnet</p>`,
+    `<p class="k" style="margin-top:7cqw">Tippen zum Weiterblättern →</p>`]));
+
+  out.push(card('poster', [
+    `<p class="k">Die Bilanz</p>`,
+    `<div class="big" style="margin-top:3cqw">${u.rec.w}<em>-</em>${u.rec.l}${u.rec.t ? `<em>-</em>${u.rec.t}` : ''}</div>`,
+    `<p class="k" style="margin-top:3cqw">${of(u.rec.rank)} nach der regulären Saison</p>`,
+    `<div class="rows">${row('Punkte erzielt', f2(u.rec.pf), of(u.rec.pfRank))}${row('Punkte kassiert', f2(u.rec.pa))}${row('Beste Woche', f2(u.rec.hi.pts), st(u.rec.hi.w))}${row('Schwächste Woche', f2(u.rec.lo.pts), st(u.rec.lo.w))}${row('Längste Siegesserie', u.rec.streak)}</div>`,
+    `<p class="v">${u.rec.rank === 1 ? 'Tabellenführer. Jetzt bloß nichts einbilden.' : u.rec.rank <= 3 ? 'Oben dabei. Der Rest der Liga hasst das.' : u.rec.rank === n ? 'Letzter. Einer muss es ja machen.' : u.rec.rank > n - 3 ? 'Unten ist die Luft auch ganz gut.' : 'Mittelfeld. An das Mittelfeld erinnert sich niemand.'}</p>`]));
+
+  if (D) {
+    const p = D.first, d1 = p.posFinish - p.posDraft;
+    out.push(card('feld', [
+      `<p class="k acc">Draft · Runde ${p.round} · Pick ${p.pick}</p>`,
+      `<h1 class="h">Dein erster<br><em>Gedanke.</em></h1>`,
+      `<div class="name fit">${esc(p.name)}</div>`,
+      `<p class="m mute" style="margin-top:1.5cqw">${esc(p.pos)}${p.nfl ? ' · ' + esc(p.nfl) : ''}</p>`,
+      `<div class="rows">${row('Gezogen als', esc(p.pos) + p.posDraft, `unter allen gedrafteten ${esc(p.pos)}`)}${row('Fertig geworden als', esc(p.pos) + p.posFinish)}${row('Punkte', f2(p.pts))}</div>`,
+      `<p class="v">${d1 <= 0 ? 'Hat geliefert.' : d1 <= 5 ? 'Solide. Mehr aber auch nicht.' : 'Das war kein guter erster Gedanke.'}</p>`]));
+    const b = D.best, w = D.worst, kept = D.kept / D.total;
+    out.push(card('feld', [
+      `<h1 class="h" style="margin-top:0">Griff und<br><em>Fehlgriff.</em></h1>`,
+      b && `<div><p class="k acc">Bester Griff · Runde ${b.round}</p>${who(b)}<p class="m mute">als ${esc(b.pos)}${b.posDraft} gezogen, als ${esc(b.pos)}${b.posFinish} fertig · ${f2(b.pts)} Punkte</p></div>`,
+      w && `<div style="margin-top:5cqw"><p class="k acc">Fehlgriff · Runde ${w.round}</p>${who(w)}<p class="m mute">als ${esc(w.pos)}${w.posDraft} gezogen, als ${esc(w.pos)}${w.posFinish} fertig · ${f2(w.pts)} Punkte</p></div>`,
+      `<div class="grow"></div>`,
+      `<p class="v">Von ${D.total} Draftpicks stehen noch ${D.kept} in deinem Kader. ${kept >= .75 ? 'Treue Seele.' : kept <= .4 ? 'Vom Draft ist nicht viel übrig.' : ''}</p>`]));
+  }
+
+  if (u.mvp) { const m = u.mvp;
+    out.push(card('feld', [
+      `<p class="k acc">Dein MVP</p>`,
+      `<div class="name fit" style="margin-top:2cqw">${esc(m.name)}</div>`,
+      `<p class="m mute" style="margin-top:1.5cqw">${esc(m.pos)}${m.nfl ? ' · ' + esc(m.nfl) : ''}</p>`,
+      `<div class="big" style="margin-top:6cqw;font-size:22cqw" data-n="${m.pts}">${f2(m.pts)}</div>`,
+      `<p class="k" style="margin-top:2cqw">Punkte in deiner Startelf</p>`,
+      `<div class="rows">${row('Anteil an deinen Punkten', m.share + '%')}${row('Sein bestes Spiel', f2(m.best.pts), st(m.best.w))}${m.single ? row('Größter Einzelauftritt', f2(m.single.pts), `${esc(m.single.name)} · ${st(m.single.w)}`) : ''}${row('Eingesetzte Spieler', m.used)}</div>`,
+      `<p class="v">${m.share >= 20 ? 'Ohne ihn wäre es eine andere Saison geworden.' : 'Die Last war gut verteilt.'}</p>`]));
+  }
+
+  if (u.pos) out.push(card('poster', [
+    `<h1 class="h" style="margin-top:0">Stark und<br><em>schwach.</em></h1>`,
+    `<p class="k">Deine Stärke</p>`,
+    `<div class="big acc">${esc(u.pos.strong.pos)}</div>`,
+    `<p class="m" style="margin-top:2cqw">${of(u.pos.strong.rank)} · ${f2(u.pos.strong.pts)} Punkte aus der Startelf</p>`,
+    `<div class="grow"></div>`,
+    `<p class="k">Deine Baustelle</p>`,
+    `<div class="big mute">${esc(u.pos.weak.pos)}</div>`,
+    `<p class="m" style="margin-top:2cqw">${of(u.pos.weak.rank)} · ${f2(u.pos.weak.pts)} Punkte aus der Startelf</p>`,
+    `<p class="v">${u.pos.weak.rank >= n - 1 ? 'Auf dieser Position haben alle anderen gern gegen dich gespielt.' : 'Selbst deine Baustelle war keine Ruine.'}</p>`]));
+
+  { const x = u.tx;
+    out.push(card('kachel', [
+      `<p class="k tag">Waiver Wire</p>`,
+      `<h1 class="h">Der<br><em>Wühltisch.</em></h1>`,
+      `<div class="pan"><div class="big" data-n="${x.moves}" data-d="0">${x.moves}</div><p class="k" style="margin-top:1.5cqw">Züge · ${of(x.rank)} im Wühlen</p><div class="chips"><span>${x.adds} geholt</span><span>${x.drops} entlassen</span><span>${x.trades} Trades</span><span>${x.failed} geplatzte Claims</span></div></div>`,
+      `<div class="pan"><p class="k acc">Jo-Jo des Jahres</p>${x.jojo ? `${who(x.jojo)}<p class="m mute">${x.jojo.adds}× geholt · ${x.jojo.drops}× entlassen</p>` : `<p class="m" style="margin-top:1.5cqw">Kein Jo-Jo. Wer bei dir geht, bleibt weg.</p>`}</div>`,
+      `<div class="grow"></div>`,
+      `<p class="v">${x.moves === 0 ? 'Kein einziger Zug. Vertrauen oder Tiefschlaf.' : x.rank === 1 ? 'Niemand in der Liga hat mehr gewühlt.' : x.rank >= n - 1 ? 'Der Waiver Wire kennt dich kaum.' : x.first ? `Dein erster Zug: ${esc(x.first.name)}, ${st(x.first.w)}.` : ''}</p>`]));
+    out.push(card('kachel', [
+      `<h1 class="h" style="margin-top:0">Fang und<br><em>Verlust.</em></h1>`,
+      `<div class="pan"><p class="k acc">Bester Fang</p>${x.catch ? `${who(x.catch)}<p class="m mute">geholt an ${st(x.catch.w)} · danach ${f2(x.catch.pts)} Punkte in deiner Startelf</p>` : `<p class="m" style="margin-top:1.5cqw">Kein Neuzugang hat je in deiner Startelf gepunktet.</p>`}</div>`,
+      `<div class="pan"><p class="k acc">Ziehen lassen</p>${x.gone ? `${who(x.gone)}<p class="m mute">entlassen an ${st(x.gone.w)} · danach ${f2(x.gone.pts)} Punkte für andere, die meisten für ${esc(x.gone.to)}</p>` : `<p class="m" style="margin-top:1.5cqw">Niemand, den du entlassen hast, hat danach woanders gepunktet. Sauber.</p>`}</div>`,
+      `<div class="grow"></div>`,
+      `<p class="v">${x.gone && x.catch && x.gone.pts > x.catch.pts ? 'Dein bester Abgang war besser als dein bester Zugang.' : x.catch ? 'Unterm Strich ein gutes Geschäft.' : ''}</p>`]));
+  }
+
+  { const b = u.bench;
+    out.push(card('kachel', [
+      `<p class="k tag">Aufstellung</p>`,
+      `<h1 class="h">Punkte auf<br><em>der Bank.</em></h1>`,
+      `<div class="pan"><div class="big" style="font-size:19cqw" data-n="${b.left}">${f2(b.left)}</div><p class="k" style="margin-top:1.5cqw">liegen gelassen · ${of(b.rank)} im Verschenken</p>
+        <div class="rows">${row('Schlimmste Woche', f2(b.worst.left), st(b.worst.w))}${b.king ? row('Bankkönig', f2(b.king.pts), esc(b.king.name)) : ''}${row('Perfekte Aufstellungen', `${b.perfect} von ${b.weeks}`)}${row('Ausbeute', b.eff + '%')}</div></div>`,
+      `<div class="grow"></div>`,
+      `<p class="v">${b.winnable ? `${b.winnable === 1 ? 'Eine Niederlage wäre' : b.winnable + ' Niederlagen wären'} mit der besten Aufstellung ${b.winnable === 1 ? 'ein Sieg' : 'Siege'} gewesen.` : 'Keine Niederlage lag an der Aufstellung. Es lag am Kader.'}</p>`]));
+  }
+
+  { const l = u.luck;
+    out.push(card('poster', [
+      `<h1 class="h" style="margin-top:0">Glück oder<br><em>Können.</em></h1>`,
+      `<div class="big acc" style="font-size:24cqw">${sign(l.diff)}</div>`,
+      `<p class="k" style="margin-top:2.5cqw">Siege ${l.diff >= 0 ? 'mehr' : 'weniger'} als verdient · ${of(l.rank)} im Glück</p>`,
+      `<div class="rows">${row('Siege geholt', l.wins)}${row('Siege verdient', f2(l.exp))}${row('Jede Woche gegen alle', `${l.allW}-${l.allL}`)}${row('Verloren mit Top-2-Punktzahl', l.robbed)}${row('Gewonnen mit Bottom-2-Punktzahl', l.gifted)}</div>`,
+      `<p class="m mute" style="margin-top:2cqw">Verdient heißt: jede Woche gegen alle anderen Teams gespielt.</p>`,
+      `<p class="v">${l.diff > 1 ? 'Der Spielplan meinte es gut mit dir.' : l.diff < -1 ? 'Der Spielplan hatte etwas gegen dich.' : 'Ungefähr das bekommen, was verdient war.'}</p>`]));
+  }
+
+  { const game = (label, x, none, extra) => x ? `<div class="game"><p class="k">${label} · ${st(x.w)}</p><b>${f2(x.pts)} : ${f2(x.oppPts)}</b><p class="m mute">gegen ${esc(x.opp)}${extra || ''}</p></div>` : `<div class="game"><p class="k">${label}</p><p class="m" style="margin-top:1.5cqw">${none}</p></div>`;
+    out.push(card('poster', [
+      `<h1 class="h" style="margin-top:0">Drei Spiele,<br>die <em>bleiben.</em></h1>`,
+      game('Höchster Sieg', g.bestWin, 'Kein Sieg. Dazu sagen wir nichts.'),
+      game('Bitterste Niederlage', g.worstLoss, 'Keine Niederlage. Unheimlich.'),
+      game('Engstes Spiel', g.closest, '', g.closest ? ` · ${f2(Math.abs(g.closest.pts - g.closest.oppPts))} Punkte, ${g.closest.won ? 'gewonnen' : 'verloren'}` : ''),
+      `<div class="grow"></div>`]));
+  }
+
+  if (t) out.push(card('orange', [
+    `<p class="k">Dein Typ</p>`,
+    `<div class="grow"></div>`,
+    `<p class="k">Du bist</p>`,
+    `<h1 class="h typ fit"><span class="acc">${t[0]}</span><br>${t[1]}.</h1>`,
+    `<p class="v" style="font-size:5.6cqw;margin-top:6cqw">${t[2]}</p>`,
+    `<p class="k" style="margin-top:5cqw">Beleg: ${t[3](u)}</p>`,
+    `<div class="grow"></div>`]));
+
+  { const G = u.grades, subj = [['Draft', G.draft], ['Waiver Wire', G.waiver], ['Aufstellung', G.lineup], ['Punkte', G.points]].filter(x => x[1]);
+    const avg = subj.reduce((s, x) => s + x[1], 0) / subj.length, f = u.final;
+    const end = !f ? 'Saison läuft' : f.place ? (f.place === 1 ? 'Meister' : f.place === 2 ? 'Vizemeister' : f.place === n ? 'Klokönig' : 'Platz ' + f.place) : f.running === 'playoffs' ? 'Playoffs laufen' : 'Toilet Bowl läuft';
+    out.push(card('papier', [`<div class="sheet">
+      <p class="org">International Fantasy Football Association</p>
+      <p class="k mute" style="margin-top:1.8cqw;font-size:2.6cqw">Geschäftsstelle Zeugniswesen</p>
+      <h2>Saison&shy;zeugnis ${esc(d.season)}</h2>
+      <p class="m">für ${esc(u.team)}</p>
+      <div class="rows" style="margin-top:5cqw">${subj.map(x => row(x[0], `${x[1]} · ${NOTE[x[1]]}`)).join('')}${row('Kopfnote Glück', u.luck.rank <= 2 ? 'unverschämt' : u.luck.rank >= n - 1 ? 'bedauernswert' : 'unauffällig')}${row('Abschluss', end)}</div>
+      <div class="signrow"><p class="sig">d. Algorithmus</p><div class="stamp">${avg <= 2.5 ? 'Versetzt' : avg <= 4 ? 'Versetzung<br>gefährdet' : 'Nicht<br>versetzt'}</div></div>
+      <div class="grow"></div>
+      <div class="btns"><button class="btn" id="share" type="button">Link teilen</button><a class="btn o" href="${esc(here)}">Anderes Team</a></div>
+      <p class="m mute" style="font-size:2.6cqw;margin-top:3cqw">Reguläre Saison, ${d.weeks} Spieltage · Stand ${esc(d.built)} · Einsprüche zwecklos</p>
+    </div>`]));
+  }
+  return out;
+}
+
+function picker(d, note) {
+  return [card('poster', [
+    `<p class="k">IFFA · Saison ${esc(d.season)} · Rückblick</p>`,
+    `<h1 class="h" style="font-size:12.5cqw;margin-bottom:3cqw">Was war<br>das <em>denn.</em></h1>`,
+    `<p class="k">${note ? esc(note) : 'Wähle dein Team'}</p>`,
+    `<ul class="list">${d.users.map(u => `<li><a href="${esc(here)}?user=${encodeURIComponent(u.user)}"><b>${esc(u.team)}</b><span>@${esc(u.user)}</span></a></li>`).join('')}</ul>`])];
+}
+
+function show(list) {
+  stage.innerHTML = (list.length > 1 ? `<div class="bars">${list.map(() => '<i></i>').join('')}</div><button class="nav" type="button">← Zurück</button><button class="nav next" type="button">Weiter →</button>` : '') + list.join('');
+  const cs = [...stage.querySelectorAll('.card')], bars = [...stage.querySelectorAll('.bars i')]; let at = 0;
+  cs.forEach(c => [...c.children].forEach((el, i) => el.style.setProperty('--i', i)));   // stagger: each block of a card rises a little later
+  // shrink a name or headline until its longest word fits the card
+  const fit = c => c.querySelectorAll('.fit,.h').forEach(el => { el.style.fontSize = ''; let px = parseFloat(getComputedStyle(el).fontSize); while (el.scrollWidth > el.clientWidth + 1 && px > 10) el.style.fontSize = (px *= .94) + 'px'; });
+  const count = c => c.querySelectorAll('[data-n]').forEach(el => { const end = +el.dataset.n, dec = el.dataset.d === '0' ? 0 : 2, t0 = performance.now();
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const step = t => { const p = Math.min(1, (t - t0) / 800), e = 1 - (1 - p) ** 3; el.textContent = (end * e).toFixed(dec); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+  const go = i => { at = Math.max(0, Math.min(cs.length - 1, i)); cs.forEach((c, j) => { c.classList.toggle('on', j === at); c.setAttribute('aria-hidden', j !== at); c.inert = j !== at; });
+    bars.forEach((b, j) => b.classList.toggle('done', j <= at)); stage.style.color = getComputedStyle(cs[at]).color; fit(cs[at]); count(cs[at]); };
+  // tap the left third to go back, anywhere else to go on. Links and buttons keep their own click.
+  stage.onclick = e => { if (cs.length < 2) return; const nav = e.target.closest('.nav'); if (nav) return go(at + (nav.classList.contains('next') ? 1 : -1));
+    if (e.target.closest('a,button')) return; const b = stage.getBoundingClientRect(); go(at + (e.clientX - b.left < b.width * .3 ? -1 : 1)); };
+  document.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === ' ') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1); };
+  stage.querySelector('#share')?.addEventListener('click', async e => { const b = e.currentTarget;
+    try { if (navigator.share) await navigator.share({ title: document.title, url: location.href }); else { await navigator.clipboard.writeText(location.href); b.textContent = 'Link kopiert'; } } catch { /* share sheet closed */ } });
+  addEventListener('resize', () => fit(cs[at]));
+  document.fonts?.ready.then(() => fit(cs[at]));
+  go(0);
+}
+
+fetch('data.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  document.title = `IFFA Rückblick ${d.season}`;
+  const want = (qs.get('user') || '').trim().toLowerCase(), u = want && d.users.find(x => x.user.toLowerCase() === want || x.team.toLowerCase() === want);
+  show(u ? cards(u, d) : picker(d, want ? `„${qs.get('user')}“ gibt es in dieser Liga nicht. Wähle ein Team` : ''));
+}).catch(() => { stage.innerHTML = `<section class="card poster on msg"><p class="k">Keine Daten gefunden</p><p class="m" style="margin-top:4cqw">data.json fehlt oder ist nicht lesbar. Der Build muss einmal laufen: node build.mjs</p></section>`; });
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# Builds data.json from the Sleeper API and publishes the page to GitHub Pages.
+# One-time setup in the repository: Settings > Pages > Source: "GitHub Actions".
+name: Saisonrueckblick
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 7 * * 3'   # every Wednesday 07:17 UTC, so the final places fill in during the playoffs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node build.mjs
+      - run: mkdir _site && cp index.html data.json _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
