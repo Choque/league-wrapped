@@ -31,8 +31,10 @@ export function compute({ league, users, rosters, state, matchups, transactions,
   const lastReg = REG[REG.length - 1];
 
   const userOf = Object.fromEntries(users.map(u => [u.user_id, u]));
+  // same as the IFFA graphics: "AschaffenburgHoneyBadgers" -> "Aschaffenburg Honey Badgers", so capitals keep their word breaks
+  const nice = n => /\s/.test(n) ? n : n.replace(/([a-zäöüß])([A-ZÄÖÜ])/g, '$1 $2');
   const T = Object.fromEntries(rosters.map(r => { const u = userOf[r.owner_id] || {};
-    return [r.roster_id, { rid: r.roster_id, user: u.display_name || `Team ${r.roster_id}`, team: u.metadata?.team_name || u.display_name || `Team ${r.roster_id}` }]; }));
+    return [r.roster_id, { rid: r.roster_id, user: u.display_name || `Team ${r.roster_id}`, team: nice(u.metadata?.team_name || u.display_name || `Team ${r.roster_id}`) }]; }));
   const rids = rosters.map(r => r.roster_id);
 
   const meta = Object.fromEntries((picks || []).map(p => [p.player_id, p.metadata || {}]));
