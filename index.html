@@ -201,7 +201,7 @@ function cards(u, d) {
     out.push(card('kachel', [
       `<h1 class="h" style="margin-top:0">Fang und<br><em>Verlust.</em></h1>`,
       `<div class="pan"><p class="k acc">Bester Fang</p>${x.catch ? `${who(x.catch)}<p class="m mute">geholt an ${st(x.catch.w)} · danach ${f2(x.catch.pts)} Punkte in deiner Startelf</p>` : `<p class="m" style="margin-top:1.5cqw">Kein Neuzugang hat je in deiner Startelf gepunktet.</p>`}</div>`,
-      `<div class="pan"><p class="k acc">Ziehen lassen</p>${x.gone ? `${who(x.gone)}<p class="m mute">entlassen an ${st(x.gone.w)} · danach ${f2(x.gone.pts)} Punkte für andere, die meisten für ${esc(x.gone.to)}</p>` : `<p class="m" style="margin-top:1.5cqw">Niemand, den du entlassen hast, hat danach woanders gepunktet. Sauber.</p>`}</div>`,
+      `<div class="pan"><p class="k acc">Ziehen lassen</p>${x.gone ? `${who(x.gone)}<p class="m mute">entlassen an ${st(x.gone.w)} · danach ${f2(x.gone.pts)} Punkte in fremden Startaufstellungen, die meisten für ${esc(x.gone.to)}</p>` : `<p class="m" style="margin-top:1.5cqw">Niemand, den du entlassen hast, hat danach woanders gepunktet. Sauber.</p>`}</div>`,
       `<div class="grow"></div>`,
       `<p class="v">${x.gone && x.catch && x.gone.pts > x.catch.pts ? 'Dein bester Abgang war besser als dein bester Zugang.' : x.catch ? 'Unterm Strich ein gutes Geschäft.' : ''}</p>`]));
   }

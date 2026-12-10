@@ -102,7 +102,7 @@ export function compute({ league, users, rosters, state, matchups, transactions,
     const moved = [...new Set([...Object.keys(x.adds), ...Object.keys(x.drops)])];
     const jojoId = top(moved, id => (x.adds[id] || 0) + (x.drops[id] || 0) + (x.adds[id] || 0) / 100);
     const catches = Object.keys(x.adds).map(id => ({ id, w: x.addWeek[id], pts: sum(rows.filter(a => a.w >= x.addWeek[id]).map(a => a.sp[id] || 0)) }));
-    const gone = x.dropLog.map(d => { const by = {}; for (const w2 of REG) if (w2 > d.w) for (const b of Object.values(W[w2])) if (b.rid !== rid && d.id in b.pp) by[b.rid] = (by[b.rid] || 0) + (b.pp[d.id] || 0);
+    const gone = x.dropLog.map(d => { const by = {}; for (const w2 of REG) if (w2 > d.w) for (const b of Object.values(W[w2])) if (b.rid !== rid && d.id in b.sp) by[b.rid] = (by[b.rid] || 0) + (b.sp[d.id] || 0);
       const to = top(Object.keys(by), r => by[r]); return { id: d.id, w: d.w, pts: sum(Object.values(by)), to: to ? T[to].team : null }; });
     const bestCatch = top(catches, c => c.pts), bestGone = top(gone, c => c.pts);
     const mine = dp.filter(p => p.rid === rid), nowIds = new Set(Object.keys(rows[rows.length - 1]?.pp || {}));
@@ -185,7 +185,7 @@ async function main() {
   const get = async p => { const r = await fetch(API + p); if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`); return r.json(); };
   const [league, users, rosters, state, wb, lb] = await Promise.all([get(`/league/${id}`), get(`/league/${id}/users`), get(`/league/${id}/rosters`), get('/state/nfl'), get(`/league/${id}/winners_bracket`), get(`/league/${id}/losers_bracket`)]);
   if (!league?.league_id) throw new Error(`League ${id} not found.`);
-  const weeks = Array.from({ length: 17 }, (_, i) => i + 1), matchups = {}, transactions = {};
+  const weeks = Array.from({ length: 18 }, (_, i) => i + 1), matchups = {}, transactions = {};
   await Promise.all(weeks.flatMap(w => [get(`/league/${id}/matchups/${w}`).then(d => { matchups[w] = d || []; }), get(`/league/${id}/transactions/${w}`).then(d => { transactions[w] = d || []; })]));
   const picks = league.draft_id ? await get(`/draft/${league.draft_id}/picks`) : [];
   const players = await get('/players/nfl');   // large. One call per build, as Sleeper asks.
